@@ -5,17 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Prime Multiplication Table</title>
     <style>
+      /* Use the browser's preferred light/dark scheme and a readable system font. */
       :root {
         color-scheme: light dark;
         font-family: system-ui, sans-serif;
       }
 
+      /* Center the application and limit its readable width. */
       body {
         max-width: 960px;
         margin: 2rem auto;
         padding: 0 1rem;
       }
 
+      /* Keep the input and submit controls on one horizontal control row. */
       form {
         display: flex;
         gap: 0.75rem;
@@ -23,22 +26,26 @@
         margin-bottom: 1.5rem;
       }
 
+      /* Give form controls consistent typography and spacing. */
       input,
       button {
         font: inherit;
         padding: 0.5rem 0.75rem;
       }
 
+      /* Make validation errors visually distinct. */
       #error {
         color: #c62828;
       }
 
+      /* Draw a full-width table with collapsed borders. */
       #table {
         width: 100%;
         border-collapse: collapse;
         overflow-x: auto;
       }
 
+      /* Apply readable borders and spacing to both header and data cells. */
       #table th,
       #table td {
         border: 1px solid #777;
@@ -46,11 +53,13 @@
         text-align: right;
       }
 
+      /* Distinguish headers from multiplication values. */
       #table th {
         background: rgba(127, 127, 127, 0.15);
         font-weight: 700;
       }
 
+      /* Leave the empty top-left corner visually quiet. */
       #table tr:first-child th:first-child {
         background: transparent;
       }
@@ -59,22 +68,32 @@
   <body>
     <main>
       <h1>Prime Multiplication Table</h1>
+      <!-- Count input and submission control. -->
       <form id="prime-form">
         <label for="count">Number of primes:</label>
         <input id="count" name="count" type="number" min="1" step="1" value="10" required>
         <button type="submit">Generate</button>
       </form>
+      <!-- Validation feedback is announced by assistive technology. -->
       <p id="error" role="alert"></p>
+      <!-- PrimeTables.buildGrid() populates this table. -->
       <table id="table" aria-label="Prime multiplication table"></table>
     </main>
 
+    <!-- Load shared logic in browser-compatible mode. -->
     <script src="prime.js"></script>
     <script>
+      // Cache page elements once rather than querying them for every update.
       const form = document.getElementById("prime-form");
       const countInput = document.getElementById("count");
       const table = document.getElementById("table");
       const error = document.getElementById("error");
 
+      /**
+       * Replace the table contents with cells from a multiplication grid.
+       * @param {(number|null)[][]} grid The table grid to render.
+       * @returns {void}
+       */
       function renderTable(grid) {
         table.replaceChildren();
 
@@ -82,8 +101,11 @@
           const tableRow = document.createElement("tr");
 
           row.forEach((value, columnIndex) => {
+            // Prime headings use th elements; products use td elements.
             const cell = document.createElement(rowIndex === 0 || columnIndex === 0 ? "th" : "td");
             cell.textContent = value === null ? "" : String(value);
+
+            // Add semantic column or row header associations.
             if (rowIndex === 0) {
               cell.scope = "col";
             } else if (columnIndex === 0) {
@@ -96,6 +118,7 @@
         });
       }
 
+      // Prevent page reloads and render a newly validated table.
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         error.textContent = "";
