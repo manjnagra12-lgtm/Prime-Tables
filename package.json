@@ -1,0 +1,10 @@
+{
+  "name": "prime-tables",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generate a multiplication table of the first N prime numbers.",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --test"
+  }
+}

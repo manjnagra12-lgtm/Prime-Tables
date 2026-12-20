@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prime Multiplication Table</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+
+      body {
+        max-width: 960px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      form {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      input,
+      button {
+        font: inherit;
+        padding: 0.5rem 0.75rem;
+      }
+
+      #error {
+        color: #c62828;
+      }
+
+      #table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow-x: auto;
+      }
+
+      #table th,
+      #table td {
+        border: 1px solid #777;
+        padding: 0.45rem 0.7rem;
+        text-align: right;
+      }
+
+      #table th {
+        background: rgba(127, 127, 127, 0.15);
+        font-weight: 700;
+      }
+
+      #table tr:first-child th:first-child {
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Prime Multiplication Table</h1>
+      <form id="prime-form">
+        <label for="count">Number of primes:</label>
+        <input id="count" name="count" type="number" min="1" step="1" value="10" required>
+        <button type="submit">Generate</button>
+      </form>
+      <p id="error" role="alert"></p>
+      <table id="table" aria-label="Prime multiplication table"></table>
+    </main>
+
+    <script src="prime.js"></script>
+    <script>
+      const form = document.getElementById("prime-form");
+      const countInput = document.getElementById("count");
+      const table = document.getElementById("table");
+      const error = document.getElementById("error");
+
+      function renderTable(grid) {
+        table.replaceChildren();
+
+        grid.forEach((row, rowIndex) => {
+          const tableRow = document.createElement("tr");
+
+          row.forEach((value, columnIndex) => {
+            const cell = document.createElement(rowIndex === 0 || columnIndex === 0 ? "th" : "td");
+            cell.textContent = value === null ? "" : String(value);
+            if (rowIndex === 0) {
+              cell.scope = "col";
+            } else if (columnIndex === 0) {
+              cell.scope = "row";
+            }
+            tableRow.appendChild(cell);
+          });
+
+          table.appendChild(tableRow);
+        });
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        error.textContent = "";
+
+        try {
+          const count = PrimeTables.validateCount(countInput.value);
+          renderTable(PrimeTables.buildGrid(count));
+        } catch (caughtError) {
+          error.textContent = caughtError.message;
+        }
+      });
+
+      renderTable(PrimeTables.buildGrid(10));
+    </script>
+  </body>
+</html>
