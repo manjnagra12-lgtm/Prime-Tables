@@ -37,7 +37,7 @@ The tests cover input validation, prime generation, a 10,000-prime performance c
 
 ## What I am pleased with
 
-- The prime generator uses an efficient sieve of Eratosthenes rather than checking every number with repeated division.
+- I used Copilot to help research and implement the sieve of Eratosthenes. I chose this approach because it efficiently marks composite numbers by finding and removing multiples of discovered primes, rather than repeatedly dividing every candidate number. This made the prime generation performant for the required table sizes while keeping the algorithm readable.
 - Input, prime generation, grid construction, and formatting are separate functions, making each part easy to test and maintain.
 - The algorithm module can run in both Node.js and the browser.
 - Invalid input is handled clearly, and the table formatting adapts to larger numbers.
